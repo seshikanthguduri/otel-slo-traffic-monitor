@@ -104,6 +104,7 @@ func TestValidation(t *testing.T) {
 		`slos: [{name: a, service: x, objective: 0.99, sli: {template: http-latency}}]`,
 		`slos: [{name: a, objective: 0.99, sli: {template: custom, errorQuery: "x", totalQuery: "y"}}]`,
 		`slos: [{name: a, service: x, objective: 0.99, sli: {template: http-availability}, sla: {target: 0.999}}]`,
+		`slos: [{name: a, service: x, objective: 0.99, sli: {template: http-availability}, sla: {target: 0.99}}]`,
 		`unknownField: 1`,
 		`alertPolicies: [{severity: page, longWindow: 5m, shortWindow: 1h, burnRate: 2}]`,
 	}

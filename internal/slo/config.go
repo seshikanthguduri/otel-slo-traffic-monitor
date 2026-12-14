@@ -77,7 +77,7 @@ type SLI struct {
 
 // SLA is a contractual commitment layered on top of an SLO.
 type SLA struct {
-	Target  float64      `yaml:"target"` // e.g. 0.995; must be <= objective
+	Target  float64      `yaml:"target"` // e.g. 0.995; must be < objective
 	Credits []CreditTier `yaml:"credits"`
 }
 
@@ -248,8 +248,8 @@ func (c *Config) Validate() error {
 			if s.SLA.Target <= 0 || s.SLA.Target >= 1 {
 				errs = append(errs, fmt.Errorf("%s: sla.target must be in (0,1)", at))
 			}
-			if s.SLA.Target > s.Objective {
-				errs = append(errs, fmt.Errorf("%s: sla.target (%v) must not be stricter than the SLO objective (%v); the internal SLO is the early-warning buffer", at, s.SLA.Target, s.Objective))
+			if s.SLA.Target >= s.Objective {
+				errs = append(errs, fmt.Errorf("%s: sla.target (%v) must be looser than the SLO objective (%v); the internal SLO is the early-warning buffer", at, s.SLA.Target, s.Objective))
 			}
 			for j, t := range s.SLA.Credits {
 				if t.Below <= 0 || t.Below > 1 || t.Percent < 0 || t.Percent > 100 {
